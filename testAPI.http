@@ -1,6 +1,6 @@
-POST http://localhost:8000/getATask
+POST http://localhost:8000/deleteATask 
 Content-Type: application/json
 
 {
-  "taskID": "crypto.randomUUID()"
+  "taskId": "6943be8f13b71af595bf4678"
 }

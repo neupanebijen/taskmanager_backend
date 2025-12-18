@@ -66,9 +66,7 @@ export const postATask = async (req, res) => {
 
 // Get a task using taks id
 export const getATask = async (req, res) => {
-  console.log(req.body)
   const { taskId } = req.body
-  console.log("Task id: ", taskId)
 
   // Check if the taskId is empty
   if (!taskId) {
@@ -76,7 +74,7 @@ export const getATask = async (req, res) => {
   }
 
   try {
-    const result = await Task.find({ taskId: taskId })
+    const result = await Task.find({ _id: taskId })
     res.json({ success: true, result: result })
   } catch (e) {
     console.error("Error in getATask ", e.toString())
@@ -92,7 +90,7 @@ export const deleteATask = async (req, res) => {
   }
 
   try {
-    const result = await Task.remove({ taskId: taskId })
+    const result = await Task.deleteOne({ _id: taskId })
     res.json({ success: true, result: result })
   } catch (e) {
     console.error("Error in deleteATask ", e.toString())
