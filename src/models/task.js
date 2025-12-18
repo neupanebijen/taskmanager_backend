@@ -5,7 +5,8 @@ const taskSchema = mongoose.Schema({
   taskId: { type: String },
   title: { type: String },
   description: { type: String },
-  order: { type: Number },
+  status: { type: String },
+  dueDate: { type: String },
   todos: [{ type: String }],
 })
 

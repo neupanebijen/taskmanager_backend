@@ -30,10 +30,9 @@ const checkData = (data) => {
     let status = true
     let err = ""
 
-    Object.entires(data).forEach(([key, values]) => {
+    Object.entries(data).forEach(([key, values]) => {
       if (!values)
         return { success: "false", msg: `Error in the object key : ${key}` }
-      r
     })
 
     return { success: "true" }
@@ -67,7 +66,9 @@ export const postATask = async (req, res) => {
 
 // Get a task using taks id
 export const getATask = async (req, res) => {
+  console.log(req.body)
   const { taskId } = req.body
+  console.log("Task id: ", taskId)
 
   // Check if the taskId is empty
   if (!taskId) {
@@ -76,7 +77,7 @@ export const getATask = async (req, res) => {
 
   try {
     const result = await Task.find({ taskId: taskId })
-    res.json({ success: true, result: "result" })
+    res.json({ success: true, result: result })
   } catch (e) {
     console.error("Error in getATask ", e.toString())
     res.json({ success: false, error: e.toString() })

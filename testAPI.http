@@ -1,1 +1,6 @@
-GET http://localhost:8000/
+POST http://localhost:8000/getATask
+Content-Type: application/json
+
+{
+  "taskID": "crypto.randomUUID()"
+}
