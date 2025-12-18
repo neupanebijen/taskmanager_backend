@@ -8,7 +8,7 @@ import express from "express"
 import cors from "cors"
 import mongoose from "mongoose"
 import "dotenv/config"
-import appRouter from "./appRoute.js"
+import appRouter from "./routes/appRoute.js"
 
 const app = express()
 
