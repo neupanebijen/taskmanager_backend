@@ -1,12 +1,12 @@
 import mongoose from "mongoose"
-import Task from "..models/task.js"
+import Task from "../models/task.js"
 
 // Expert advice needed: Do i add a msg to successsful rs
 
 // Get All Tasks
 export const getAllTasks = async (req, res) => {
   try {
-    const result = await Task.findAll()
+    const result = await Task.find({})
     res.json({ success: true, result: result })
   } catch (e) {
     console.error("Error in getAllTasks: ", e.toString())

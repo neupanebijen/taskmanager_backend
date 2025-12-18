@@ -9,4 +9,6 @@ const taskSchema = mongoose.Schema({
   todos: [{ type: String }],
 })
 
-export default taskSchema
+const taskModel = mongoose.model("Task", taskSchema)
+
+export default taskModel
